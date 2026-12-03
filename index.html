@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>LexiQuest</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Tailwind is optional when hosted. Local CSS covers the offline experience. -->
+  <template id="tailwind"><script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script></template>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <button class="brand" data-action="home"><span aria-hidden="true">Lq</span> LexiQuest</button>
+      <div class="actions">
+        <button data-action="stats">Stats</button>
+        <button data-action="settings" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </nav>
+  </header>
+  <main id="app" class="wrap" tabindex="-1"></main>
+  <noscript>Enable JavaScript to play LexiQuest.</noscript>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <div id="preferences"></div>
+    <div class="actions">
+      <button data-action="reset" class="danger">Reset progress</button>
+      <form method="dialog"><button>Done</button></form>
+    </div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Reset progress?</h2>
+    <p>This clears XP, streaks, achievements, and word progress on this device.</p>
+    <div class="actions">
+      <form method="dialog"><button autofocus>Cancel</button></form>
+      <button data-action="confirm-reset" class="danger">Reset progress</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="effects" aria-hidden="true"></div>
+</body>
+</html>
