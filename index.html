@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>LexiQuest</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#141d32">
+  <link rel="icon" href="lexiquest-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="lexiquest-192.png">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="vocabulary.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <!-- Tailwind is optional when hosted. Local CSS covers the offline experience. -->
-  <template id="tailwind"><script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script></template>
   <header class="top">
     <nav class="wrap nav" aria-label="Main navigation">
       <button class="brand" data-action="home"><span aria-hidden="true">Lq</span> LexiQuest</button>
       <div class="actions">
+        <button data-action="bank">Word Bank</button>
         <button data-action="stats">Stats</button>
+        <button data-action="theme" aria-label="Toggle color theme" title="Toggle color theme">☀</button>
         <button data-action="settings" aria-label="Settings" title="Settings">⚙</button>
       </div>
     </nav>
@@ -25,7 +28,18 @@
   <noscript>Enable JavaScript to play LexiQuest.</noscript>
   <dialog id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
+    <label class="setting">Color theme
+      <select id="theme-setting"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
     <div id="preferences"></div>
+    <section class="transfer">
+      <h3>Transfer progress</h3>
+      <div class="actions">
+        <button data-action="export">Export JSON</button>
+        <label class="file-action">Import JSON<input id="progress-file" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="import-feedback" role="status"></p>
+    </section>
     <div class="actions">
       <button data-action="reset" class="danger">Reset progress</button>
       <form method="dialog"><button>Done</button></form>
@@ -38,6 +52,20 @@
       <form method="dialog"><button autofocus>Cancel</button></form>
       <button data-action="confirm-reset" class="danger">Reset progress</button>
     </div>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Replace saved progress?</h2>
+    <p>This imports the selected profile and replaces the progress, settings, and paused round on this device.</p>
+    <div class="actions">
+      <form method="dialog"><button autofocus>Cancel</button></form>
+      <button data-action="confirm-import" class="primary">Import progress</button>
+    </div>
+  </dialog>
+  <dialog id="rank-dialog" aria-labelledby="rank-title">
+    <p class="eyebrow">Rank up</p>
+    <h2 id="rank-title">You earned a new rank</h2>
+    <p id="earned-rank" class="stars"></p>
+    <form method="dialog"><button class="primary">See results</button></form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="effects" aria-hidden="true"></div>
